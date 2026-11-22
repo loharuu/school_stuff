@@ -28,20 +28,20 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'mvn clean install'
+                bat 'mvn clean install'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'mvn test'
+                bat 'mvn test'
             }
         }
 // Check the SonarQube analysis stage for the correct project key and name
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv("${env.SONARQUBE_SERVER}") {
-                    sh """
+                    bat """
                         sonar-scanner ^
                         -Dsonar.projectKey=BMI_CL ^
                         -Dsonar.sources=src ^
