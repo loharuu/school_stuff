@@ -1,21 +1,22 @@
+import java.math.BigInteger;
 import java.util.Iterator;
 import java.util.Spliterator;
 import java.util.function.Consumer;
 
-public class FibonacciSequence implements Iterable<Integer>, Sequence{
-    private Integer prevNumber;
-    private Integer number;
-    private Integer calcNumber;
+public class FibonacciSequence implements Iterable<BigInteger>, Sequence{
+    private BigInteger prevNumber;
+    private BigInteger number;
+    private BigInteger calcNumber;
 
-    public FibonacciSequence(Integer prevNumber, Integer number) {
+    public FibonacciSequence(BigInteger prevNumber, BigInteger number) {
         this.prevNumber = prevNumber;
         this.number = number;
     }
 
 
     @Override
-    public int calcNext(){
-        this.calcNumber = number + prevNumber;
+    public BigInteger calcNext(){
+        this.calcNumber = number.add(prevNumber);
         return this.calcNumber;
     }
 
@@ -25,7 +26,7 @@ public class FibonacciSequence implements Iterable<Integer>, Sequence{
     }
 
     @Override
-    public Iterator<Integer> iterator() {
+    public Iterator<BigInteger> iterator() {
         return new FibonacciIterator(this);
     }
 }

@@ -1,8 +1,9 @@
+import java.math.BigInteger;
 import java.util.Iterator;
 
 public interface Sequence {
-    Iterator<Integer> iterator();
+    Iterator<BigInteger> iterator();
 
-    Integer calcNext();
+    BigInteger calcNext();
     Sequence next();
 }

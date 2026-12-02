@@ -1,3 +1,4 @@
+import java.math.BigInteger;
 import java.util.Iterator;
 
 public class FibonacciIterator implements Iterator{
@@ -14,8 +15,8 @@ public class FibonacciIterator implements Iterator{
     }
 
     @Override
-    public Object next() {
-        int number = currentFibo.calcNext();
+    public BigInteger next() {
+        BigInteger number = currentFibo.calcNext();
         currentFibo = currentFibo.next();
         return number;
     }
